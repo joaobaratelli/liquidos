@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cena 3D Realista - Líquidos Escuros</title>
+    <title>Cena 3D - Copos Longos</title>
     <style>
         :root {
-            /* Cores mais escuras e densas */
-            --cor-azul-dark: rgba(10, 60, 120, 0.9);
-            --cor-azul-top: rgba(30, 100, 180, 0.95);
-            --cor-laranja-dark: rgba(150, 60, 0, 0.9);
-            --cor-laranja-top: rgba(220, 110, 10, 0.95);
+            /* Cores Densas */
+            --cor-azul: rgba(0, 50, 100, 0.95);
+            --cor-azul-brilho: rgba(40, 120, 200, 0.9);
+            --cor-laranja: rgba(130, 40, 0, 0.95);
+            --cor-laranja-brilho: rgba(220, 100, 20, 0.9);
             
             --cor-fundo: #222222;
-            --tempo: 6s;
+            --tempo: 5s;
         }
 
         body {
@@ -23,136 +23,130 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            gap: 80px;
-            perspective: 2000px; /* Aumenta a sensação de profundidade */
+            gap: 100px; /* Espaço entre os copos */
+            perspective: 1500px;
         }
 
-        /* --- Container com inclinação 3D --- */
+        /* --- Container Ajustado (Mais alto e estreito) --- */
         .container-copo {
             position: relative;
-            width: 240px;
-            height: 350px;
-            transform: rotateX(5deg); /* Leve inclinação para ver melhor o topo */
+            width: 160px;  /* Diminuído para ficar menos "gordo" */
+            height: 400px; /* Aumentado para ficar mais alto */
             transform-style: preserve-3d;
         }
 
-        /* --- O Vidro com Gradiente de Curvatura --- */
+        /* --- Vidro com Sombreamento Cilíndrico --- */
         .copo {
             position: absolute;
             width: 100%;
             height: 100%;
-            /* Gradiente que simula a curvatura cilíndrica do vidro */
             background: linear-gradient(to right, 
-                rgba(255,255,255,0.05) 0%, 
-                rgba(255,255,255,0.01) 20%, 
+                rgba(255,255,255,0.08) 0%, 
+                rgba(255,255,255,0.01) 15%, 
                 rgba(255,255,255,0) 50%, 
-                rgba(255,255,255,0.01) 80%, 
-                rgba(255,255,255,0.05) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-bottom-left-radius: 20px 30px;
-            border-bottom-right-radius: 20px 30px;
+                rgba(255,255,255,0.01) 85%, 
+                rgba(255,255,255,0.08) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom-left-radius: 10px 20px;
+            border-bottom-right-radius: 10px 20px;
             overflow: hidden;
             z-index: 2;
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.6);
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
         }
 
-        /* Reflexos de Luz Verticais e Nítidos */
+        /* Reflexo vertical longo */
         .copo::before {
             content: '';
             position: absolute;
             top: 5%;
-            left: 12%;
-            width: 8px;
-            height: 85%;
-            background: rgba(255, 255, 255, 0.3);
+            left: 10%;
+            width: 5px;
+            height: 90%;
+            background: rgba(255, 255, 255, 0.25);
             filter: blur(2px);
-            border-radius: 10px;
             z-index: 10;
         }
 
-        /* --- Topo do Copo (Borda de Vidro) --- */
-        .borda-vidro-topo {
+        /* Borda Superior (Boca do Copo) */
+        .borda-topo {
             position: absolute;
-            top: -12px;
+            top: -10px;
             left: 0;
             width: 100%;
-            height: 24px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255,255,255,0.05);
+            height: 20px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255,255,255,0.03);
             border-radius: 50%;
             z-index: 5;
-            box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
         }
 
-        /* --- Base Grossa de Vidro --- */
-        .base-copo {
+        /* Base do Vidro (Grosso) */
+        .base-vidro {
             position: absolute;
             bottom: 0;
             width: 100%;
-            height: 35px;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(0,0,0,0.4));
-            border-top: 2px solid rgba(255,255,255,0.15);
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.05), rgba(0,0,0,0.5));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             z-index: 3;
         }
 
-        /* --- Líquidos Detalhados --- */
+        /* --- Líquidos --- */
         .liquido {
             position: absolute;
-            bottom: 35px;
+            bottom: 40px;
             width: 100%;
             z-index: 2;
-            /* Sombreamento nas laterais para parecer dentro do vidro */
-            box-shadow: inset 15px 0 30px rgba(0,0,0,0.3), inset -15px 0 30px rgba(0,0,0,0.3);
         }
 
-        /* Superfície do líquido com efeito de profundidade */
+        /* Superfície (Elipse) */
         .superficie {
             position: absolute;
-            top: -15px;
+            top: -10px;
             width: 100%;
-            height: 30px;
+            height: 20px;
             border-radius: 50%;
             z-index: 4;
-            border: 1px solid rgba(255,255,255,0.2);
+            border-top: 1px solid rgba(255,255,255,0.3);
         }
 
-        /* Efeito de Azul Escuro */
         .azul {
-            background: linear-gradient(to top, var(--cor-azul-dark), #001a33);
-            animation: gangorra-1 var(--tempo) infinite ease-in-out;
+            background: linear-gradient(to top, var(--cor-azul), #000b1a);
+            animation: gangorra-azul var(--tempo) infinite ease-in-out;
+            box-shadow: inset 10px 0 20px rgba(0,0,0,0.4), inset -10px 0 20px rgba(0,0,0,0.4);
         }
         .azul .superficie {
-            background: radial-gradient(circle, var(--cor-azul-top) 0%, var(--cor-azul-dark) 80%);
+            background: radial-gradient(circle, var(--cor-azul-brilho) 0%, var(--cor-azul) 80%);
         }
 
-        /* Efeito de Laranja Escuro (Âmbar) */
         .laranja {
-            background: linear-gradient(to top, var(--cor-laranja-dark), #331400);
-            animation: gangorra-2 var(--tempo) infinite ease-in-out;
+            background: linear-gradient(to top, var(--cor-laranja), #1a0800);
+            animation: gangorra-laranja var(--tempo) infinite ease-in-out;
+            box-shadow: inset 10px 0 20px rgba(0,0,0,0.4), inset -10px 0 20px rgba(0,0,0,0.4);
         }
         .laranja .superficie {
-            background: radial-gradient(circle, var(--cor-laranja-top) 0%, var(--cor-laranja-dark) 80%);
+            background: radial-gradient(circle, var(--cor-laranja-brilho) 0%, var(--cor-laranja) 80%);
         }
 
-        /* --- Animações --- */
-        @keyframes gangorra-1 {
-            0%, 100% { height: 20%; }
-            50% { height: 75%; }
+        /* --- Keyframes Gangorra --- */
+        @keyframes gangorra-azul {
+            0%, 100% { height: 15%; }
+            50% { height: 85%; }
         }
 
-        @keyframes gangorra-2 {
-            0%, 100% { height: 75%; }
-            50% { height: 20%; }
+        @keyframes gangorra-laranja {
+            0%, 100% { height: 85%; }
+            50% { height: 15%; }
         }
 
-        /* Sombras projetadas no fundo */
-        .sombra-projetada {
+        /* Sombra de apoio */
+        .sombra-chao {
             position: absolute;
-            bottom: -40px;
+            bottom: -30px;
             width: 100%;
-            height: 40px;
-            background: rgba(0,0,0,0.7);
-            filter: blur(20px);
+            height: 20px;
+            background: rgba(0,0,0,0.8);
+            filter: blur(15px);
             border-radius: 50%;
             z-index: -1;
         }
@@ -161,25 +155,25 @@
 <body>
 
     <div class="container-copo">
-        <div class="borda-vidro-topo"></div>
+        <div class="borda-topo"></div>
         <div class="copo">
             <div class="liquido azul">
                 <div class="superficie"></div>
             </div>
-            <div class="base-copo"></div>
+            <div class="base-vidro"></div>
         </div>
-        <div class="sombra-projetada"></div>
+        <div class="sombra-chao"></div>
     </div>
 
     <div class="container-copo">
-        <div class="borda-vidro-topo"></div>
+        <div class="borda-topo"></div>
         <div class="copo">
             <div class="liquido laranja">
                 <div class="superficie"></div>
             </div>
-            <div class="base-copo"></div>
+            <div class="base-vidro"></div>
         </div>
-        <div class="sombra-projetada"></div>
+        <div class="sombra-chao"></div>
     </div>
 
 </body>
