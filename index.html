@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animação 3D - Líquidos Opostos</title>
+    <style>
+        :root {
+            --azul: rgba(0, 150, 255, 0.8);
+            --laranja: rgba(255, 100, 0, 0.8);
+            --vidro: rgba(255, 255, 255, 0.2);
+            --reflexo: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            gap: 100px;
+            perspective: 1000px; /* Efeito de profundidade */
+        }
+
+        /* Estrutura do Copo */
+        .copo {
+            position: relative;
+            width: 120px;
+            height: 180px;
+            background: var(--vidro);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform-style: preserve-3d;
+        }
+
+        /* Brilho/Reflexo do Vidro */
+        .copo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10px;
+            width: 15px;
+            height: 100%;
+            background: var(--reflexo);
+            filter: blur(5px);
+            z-index: 10;
+        }
+
+        /* O Líquido */
+        .liquido {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            transition: height 2s ease-in-out;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* Efeito de Ondulação no topo do líquido */
+        .liquido::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -25%;
+            width: 150%;
+            height: 30px;
+            border-radius: 40%;
+            background: inherit;
+            animation: move-onda 3s infinite linear;
+        }
+
+        .azul {
+            background: var(--azul);
+            box-shadow: 0 0 20px var(--azul);
+            animation: sobe-desce-azul 4s infinite ease-in-out;
+        }
+
+        .laranja {
+            background: var(--laranja);
+            box-shadow: 0 0 20px var(--laranja);
+            animation: sobe-desce-laranja 4s infinite ease-in-out;
+        }
+
+        /* Animações */
+        @keyframes sobe-desce-azul {
+            0%, 100% { height: 20%; }
+            50% { height: 85%; }
+        }
+
+        @keyframes sobe-desce-laranja {
+            0%, 100% { height: 85%; }
+            50% { height: 20%; }
+        }
+
+        @keyframes move-onda {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Reflexo no chão */
+        .chao {
+            position: absolute;
+            bottom: 20%;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 50px 20px rgba(0,0,0,0.8);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="copo">
+        <div class="liquido azul"></div>
+    </div>
+
+    <div class="copo">
+        <div class="liquido laranja"></div>
+    </div>
+
+    <div class="chao"></div>
+
+</body>
+</html>
